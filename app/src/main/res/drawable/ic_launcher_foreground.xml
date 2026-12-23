@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer stylized Chaldea ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,18A36,36 0,1 1,53.99 18Z"
+        android:strokeWidth="3.5"
+        android:strokeColor="#38BDF8" />
+    <!-- Inner gold diamond / command-seal inspired shape -->
+    <path
+        android:fillColor="#F5C451"
+        android:pathData="M54,24L72,54L54,84L36,54Z" />
+    <!-- Center play triangle representing Auto Pilot -->
+    <path
+        android:fillColor="#0A1426"
+        android:pathData="M48,43L66,54L48,65Z" />
+</vector>

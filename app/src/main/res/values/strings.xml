@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">FGOa</string>
+    <string name="accessibility_service_label">FGOa Story Auto</string>
+    <string name="accessibility_service_description">Tự động nhận diện màn hình FGO NA bằng OCR nội bộ và chạm để cày Story tự động. Không can thiệp file game, không dùng Saint Quartz.</string>
+</resources>

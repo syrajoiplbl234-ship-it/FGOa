@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pillRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="44dp"
+    android:background="@drawable/bg_floating_pill"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="6dp"
+    android:paddingEnd="8dp">
+
+    <ImageButton
+        android:id="@+id/btnTogglePlay"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_circle_button"
+        android:backgroundTint="@color/gold_accent"
+        android:contentDescription="Bắt đầu hoặc tạm dừng"
+        android:padding="6dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_play" />
+
+    <TextView
+        android:id="@+id/tvPillStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="6dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:maxWidth="148dp"
+        android:text="FGOa sẵn sàng"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <ImageButton
+        android:id="@+id/btnCloseOverlay"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Đóng thanh nổi"
+        android:padding="3dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_close" />
+
+</LinearLayout>
