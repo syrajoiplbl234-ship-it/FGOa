@@ -31,13 +31,13 @@ jobs:
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK for easy download
-        run: cp app/build/outputs/apk/debug/app-debug.apk FGOa-v1.0.0.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk FGOa-v1.0.2.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: FGOa-APK
-          path: FGOa-v1.0.0.apk
+          path: FGOa-v1.0.2.apk
           retention-days: 90
 
       - name: Publish GitHub Release
@@ -48,9 +48,9 @@ jobs:
           name: "FGOa v1.0.${{ github.run_number }} (Android APK)"
           body: |
             ## FGOa — Auto Story cho FGO NA (Không cần setup phức tạp)
-            - Tải file **`FGOa-v1.0.0.apk`** bên dưới rồi bấm cài trực tiếp trên điện thoại!
-            - Hỗ trợ Android 11+ (đặc biệt tối ưu cho **Redmi Note 14 Pro+ / HyperOS**).
-            - **An toàn tuyệt đối:** Chặn hoàn toàn việc tự dùng Saint Quartz.
-          files: FGOa-v1.0.0.apk
+            - Tải file **`FGOa-v1.0.2.apk`** bên dưới rồi bấm cài đè trực tiếp trên điện thoại!
+            - Fix thanh nổi **Play/Pause** dùng `TYPE_ACCESSIBILITY_OVERLAY` (hiển thị ổn định trên HyperOS).
+            - Mở rộng vùng quét nút **`NEXT`** / **`NEW`** trên bản đồ Story.
+          files: FGOa-v1.0.2.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

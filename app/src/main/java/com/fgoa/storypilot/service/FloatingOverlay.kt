@@ -36,71 +36,77 @@ class FloatingOverlay(
             return
         }
 
-        val view = LayoutInflater.from(context).inflate(R.layout.overlay_control, null)
-        val lp = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
-            PixelFormat.TRANSLUCENT
-        ).apply {
-            gravity = Gravity.TOP or Gravity.START
-            x = 24
-            y = 160
-        }
-
-        btnToggle = view.findViewById(R.id.btnTogglePlay)
-        tvStatus = view.findViewById(R.id.tvPillStatus)
-        val btnClose = view.findViewById<ImageButton>(R.id.btnCloseOverlay)
-
-        btnToggle?.setOnClickListener { onToggleRun() }
-        btnClose?.setOnClickListener { onClose() }
-
-        // Make the entire pill draggable so it never blocks important buttons in FGO.
-        var downRawX = 0f
-        var downRawY = 0f
-        var startX = 0
-        var startY = 0
-        var moved = false
-
-        view.setOnTouchListener { _, event ->
-            when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
-                    downRawX = event.rawX
-                    downRawY = event.rawY
-                    startX = lp.x
-                    startY = lp.y
-                    moved = false
-                    true
-                }
-                MotionEvent.ACTION_MOVE -> {
-                    val dx = (event.rawX - downRawX).toInt()
-                    val dy = (event.rawY - downRawY).toInt()
-                    if (abs(dx) > 6 || abs(dy) > 6) moved = true
-                    lp.x = startX + dx
-                    lp.y = startY + dy
-                    try {
-                        windowManager.updateViewLayout(view, lp)
-                    } catch (_: Exception) {
-                    }
-                    true
-                }
-                MotionEvent.ACTION_UP -> {
-                    if (!moved) onToggleRun()
-                    true
-                }
-                else -> false
-            }
-        }
-
         try {
+            val themedContext = android.view.ContextThemeWrapper(context, R.style.Theme_FGOa)
+            val view = LayoutInflater.from(themedContext).inflate(R.layout.overlay_control, null)
+            val lp = WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                PixelFormat.TRANSLUCENT
+            ).apply {
+                gravity = Gravity.TOP or Gravity.START
+                x = 24
+                y = 140
+            }
+
+            btnToggle = view.findViewById(R.id.btnTogglePlay)
+            tvStatus = view.findViewById(R.id.tvPillStatus)
+            val btnClose = view.findViewById<ImageButton>(R.id.btnCloseOverlay)
+
+            btnToggle?.setOnClickListener { onToggleRun() }
+            btnClose?.setOnClickListener { onClose() }
+
+            // Make the entire pill draggable so it never blocks important buttons in FGO.
+            var downRawX = 0f
+            var downRawY = 0f
+            var startX = 0
+            var startY = 0
+            var moved = false
+
+            view.setOnTouchListener { _, event ->
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        downRawX = event.rawX
+                        downRawY = event.rawY
+                        startX = lp.x
+                        startY = lp.y
+                        moved = false
+                        true
+                    }
+                    MotionEvent.ACTION_MOVE -> {
+                        val dx = (event.rawX - downRawX).toInt()
+                        val dy = (event.rawY - downRawY).toInt()
+                        if (abs(dx) > 6 || abs(dy) > 6) moved = true
+                        lp.x = startX + dx
+                        lp.y = startY + dy
+                        try {
+                            windowManager.updateViewLayout(view, lp)
+                        } catch (_: Exception) {
+                        }
+                        true
+                    }
+                    MotionEvent.ACTION_UP -> {
+                        if (!moved) onToggleRun()
+                        true
+                    }
+                    else -> false
+                }
+            }
+
             windowManager.addView(view, lp)
             rootView = view
             params = lp
             updateState(initialRunning, statusText)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             rootView = null
+            android.widget.Toast.makeText(
+                context,
+                "Lỗi hiện thanh nổi: ${e.message}",
+                android.widget.Toast.LENGTH_LONG
+            ).show()
         }
     }
 

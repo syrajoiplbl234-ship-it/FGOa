@@ -56,6 +56,7 @@ class FgoaAccessibilityService : AccessibilityService() {
         instance = this
         LogBus.addListener(logListener)
         LogBus.log("Dịch vụ Trợ năng đã sẵn sàng", "Sẵn sàng")
+        showOverlay()
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {

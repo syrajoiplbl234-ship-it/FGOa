@@ -288,8 +288,8 @@ class StoryEngine {
         // 14. Story Map Navigation: look for MAIN QUEST / NEXT / NEW arrow node
         val mainQuestToken = ocr.findContaining("main quest")
             ?: ocr.findContaining("arrow")
-            ?: ocr.findExactWord("next", rectFrac(gameRect, 0.0f, 0.12f, 1.0f, 0.75f))
-            ?: ocr.findExactWord("new", rectFrac(gameRect, 0.0f, 0.12f, 1.0f, 0.80f))
+            ?: ocr.findExactWord("next", rectFrac(gameRect, 0.0f, 0.12f, 0.85f, 0.90f))
+            ?: ocr.findExactWord("new", rectFrac(gameRect, 0.0f, 0.12f, 0.85f, 0.90f))
 
         if (mainQuestToken != null) {
             skillCursor = 0
