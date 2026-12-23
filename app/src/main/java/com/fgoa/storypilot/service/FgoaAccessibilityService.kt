@@ -206,6 +206,7 @@ class FgoaAccessibilityService : AccessibilityService() {
     }
 
     private suspend fun runOcr(bitmap: Bitmap): OcrResult = suspendCancellableCoroutine { cont ->
+        val overlayBounds = overlay?.getScreenBounds()
         val image = InputImage.fromBitmap(bitmap, 0)
         recognizer.process(image)
             .addOnSuccessListener { visionText ->
@@ -215,11 +216,15 @@ class FgoaAccessibilityService : AccessibilityService() {
                     for (line in block.lines) {
                         val box = line.boundingBox ?: continue
                         val raw = line.text.trim()
-                        if (raw.isNotEmpty()) {
-                            val norm = raw.lowercase()
-                            tokens.add(OcrToken(raw, norm, Rect(box)))
-                            builder.append(norm).append(' ')
+                        if (raw.isEmpty()) continue
+                        if (overlayBounds != null &&
+                            overlayBounds.contains(box.centerX(), box.centerY())
+                        ) {
+                            continue
                         }
+                        val norm = raw.lowercase()
+                        tokens.add(OcrToken(raw, norm, Rect(box)))
+                        builder.append(norm).append(' ')
                     }
                 }
                 if (cont.isActive) {

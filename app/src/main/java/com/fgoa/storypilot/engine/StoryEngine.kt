@@ -285,23 +285,33 @@ class StoryEngine {
             return BotAction.Tap(center, "Chạm màn hình tiếp tục", "Tiếp tục", 850L)
         }
 
-        // 14. Story Map Navigation: look for MAIN QUEST / NEXT / NEW arrow node
-        val mainQuestToken = ocr.findContaining("main quest")
-            ?: ocr.findContaining("arrow")
-            ?: ocr.findExactWord("next", rectFrac(gameRect, 0.0f, 0.12f, 0.85f, 0.90f))
-            ?: ocr.findExactWord("new", rectFrac(gameRect, 0.0f, 0.12f, 0.85f, 0.90f))
-
-        if (mainQuestToken != null) {
+        // 14. Story Map Navigation vs Quest List Drawer
+        val drawerQuest = ocr.findContaining("main quest") ?: ocr.findContaining("arrow")
+        if (drawerQuest != null) {
             skillCursor = 0
             idleCutsceneTaps = 0
-            // Tap slightly below the "NEW"/"NEXT" badge so we reliably hit the quest banner card.
-            val targetY = (mainQuestToken.box.bottom + gameRect.height() * 0.045f)
-                .coerceAtMost(GameAreaDetector.ny(gameRect, 0.86f))
-            val targetPoint = PointF(mainQuestToken.center.x, targetY)
+            return BotAction.Tap(
+                drawerQuest.center,
+                "Chọn nhiệm vụ Story trong danh sách",
+                "Chọn ải Story",
+                1250L
+            )
+        }
+
+        val mapBadge = ocr.findExactWord("next", rectFrac(gameRect, 0.0f, 0.12f, 0.85f, 0.90f))
+            ?: ocr.findExactWord("new", rectFrac(gameRect, 0.0f, 0.12f, 0.85f, 0.90f))
+
+        if (mapBadge != null) {
+            skillCursor = 0
+            idleCutsceneTaps = 0
+            // On FGO's world map, the clickable quest node sits ~1cm (~11% of game height) below "NEXT".
+            val targetY = (mapBadge.box.bottom + gameRect.height() * 0.11f)
+                .coerceAtMost(GameAreaDetector.ny(gameRect, 0.90f))
+            val targetPoint = PointF(mapBadge.center.x, targetY)
             return BotAction.Tap(
                 targetPoint,
-                "Vào node Story (${mainQuestToken.text})",
-                "Vào ${mainQuestToken.text}",
+                "Bấm vào node dưới chữ ${mapBadge.text} (~1cm)",
+                "Vào ải mới",
                 1250L
             )
         }

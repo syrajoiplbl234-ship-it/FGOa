@@ -29,6 +29,19 @@ class FloatingOverlay(
     val isShowing: Boolean
         get() = rootView != null
 
+    fun getScreenBounds(): android.graphics.Rect? {
+        val view = rootView ?: return null
+        if (!view.isAttachedToWindow) return null
+        val loc = IntArray(2)
+        view.getLocationOnScreen(loc)
+        return android.graphics.Rect(
+            loc[0] - 16,
+            loc[1] - 16,
+            loc[0] + view.width + 16,
+            loc[1] + view.height + 16
+        )
+    }
+
     @SuppressLint("InflateParams", "ClickableViewAccessibility")
     fun show(initialRunning: Boolean, statusText: String) {
         if (rootView != null) {

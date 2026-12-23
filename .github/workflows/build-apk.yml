@@ -31,13 +31,13 @@ jobs:
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK for easy download
-        run: cp app/build/outputs/apk/debug/app-debug.apk FGOa-v1.0.2.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk FGOa-v1.0.3.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: FGOa-APK
-          path: FGOa-v1.0.2.apk
+          path: FGOa-v1.0.3.apk
           retention-days: 90
 
       - name: Publish GitHub Release
@@ -47,10 +47,10 @@ jobs:
           tag_name: v1.0.${{ github.run_number }}
           name: "FGOa v1.0.${{ github.run_number }} (Android APK)"
           body: |
-            ## FGOa — Auto Story cho FGO NA (Không cần setup phức tạp)
-            - Tải file **`FGOa-v1.0.2.apk`** bên dưới rồi bấm cài đè trực tiếp trên điện thoại!
-            - Fix thanh nổi **Play/Pause** dùng `TYPE_ACCESSIBILITY_OVERLAY` (hiển thị ổn định trên HyperOS).
-            - Mở rộng vùng quét nút **`NEXT`** / **`NEW`** trên bản đồ Story.
-          files: FGOa-v1.0.2.apk
+            ## FGOa v1.0.3 — Fix thanh nổi tự bấm nhầm & chỉnh điểm bấm dưới NEXT 1cm
+            - Tải file **`FGOa-v1.0.3.apk`** bên dưới rồi bấm cài đè trực tiếp trên điện thoại!
+            - Loại bỏ hoàn toàn vùng thanh nổi khỏi bộ đọc OCR (không bao giờ tự bấm vào chữ trên thanh nổi nữa).
+            - Chỉnh điểm chạm bản đồ xuống **dưới chữ `NEXT` ~1cm** để bấm trúng icon ải, tách riêng với danh sách Quest.
+          files: FGOa-v1.0.3.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
